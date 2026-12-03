@@ -8,6 +8,7 @@ import {
   "moonbitlang/async@0.22.4",
   "moonbit-community/chalk@0.0.1",
   "moonbit-community/yaml@0.0.8",
+  "LP-XXX/moonmo@0.1.0",
 }
 
 readme = "README.mbt.md"

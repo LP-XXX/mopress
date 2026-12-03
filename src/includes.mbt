@@ -1336,7 +1336,7 @@ let book_templates_default_html : String =
   #|              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
   #|            </svg>
   #|          </button>
-  #|          <button type="button" title="Search" id="searchOpen" aria-label="Search">
+  #|          <button type="button" title="$search_label$" id="searchOpen" aria-label="$search_label$">
   #|            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
   #|              <title>search</title>
   #|              <circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.6" />
@@ -1388,7 +1388,7 @@ let book_templates_default_html : String =
   #|    <div class="search-modal" role="dialog" aria-modal="true" aria-labelledby="searchDialogTitle">
   #|      <div class="search-head">
   #|        <div class="search-head-left">
-  #|          <div class="search-head-title" id="searchDialogTitle">$if(is_en)$Search$else$站内搜索$endif$</div>
+  #|          <div class="search-head-title" id="searchDialogTitle">$search_label$</div>
   #|          <div class="search-head-hint">Ctrl / ⌘ + K</div>
   #|        </div>
   #|
@@ -1900,6 +1900,9 @@ let site_styles_default_css : String =
   #|}
   #|
   #|
+
+///|
+let search_mo : Bytes = b"\xde\x12\x04\x95\x00\x00\x00\x00\x02\x00\x00\x00\x1c\x00\x00\x00\x2c\x00\x00\x00\x03\x00\x00\x00\x3c\x00\x00\x00\x00\x00\x00\x00\x48\x00\x00\x00\x06\x00\x00\x00\x49\x00\x00\x00\x35\x00\x00\x00\x50\x00\x00\x00\x0c\x00\x00\x00\x86\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x53\x65\x61\x72\x63\x68\x00\x43\x6f\x6e\x74\x65\x6e\x74\x2d\x54\x79\x70\x65\x3a\x20\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e\x3b\x20\x63\x68\x61\x72\x73\x65\x74\x3d\x55\x54\x46\x2d\x38\x0a\x4c\x61\x6e\x67\x75\x61\x67\x65\x3a\x20\x7a\x68\x0a\x00\xe7\xab\x99\xe5\x86\x85\xe6\x90\x9c\xe7\xb4\xa2\x00"
 
 ///|
 pub let version : String = "0.5.2"

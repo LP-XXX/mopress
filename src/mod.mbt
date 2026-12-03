@@ -382,6 +382,9 @@ async fn command_handler() -> Unit {
 }
 
 ///|
+let search : @moonmo.Catalog = try! @moonmo.Catalog::from_bytes(search_mo)
+
+///|
 /// Processes a single raw content item (typically a Markdown file, but also
 /// used for synthetic pages such as the 404 fallback) into its final
 /// rendered `Thing`, ready to be written to disk.
@@ -441,6 +444,9 @@ pub async fn process_markdown_page(
     |> @core.set_extension(".html")
     |> x => {
       let (prev, next) = summary.prev_next(x.location())
+      let location = x.location().replace_all(old="\\", new="/")
+      let is_en = location.has_prefix("/en/") || location.has_prefix("en/")
+      let label = if is_en { "Search" } else { search.gettext("Search") }
       let data_val = @data.load_data_dir_cached(config.extensions.data_dir)
       let fm_vars = seprated.data.0.map((_, v) => v |> @template.String)
       x
@@ -463,13 +469,8 @@ pub async fn process_markdown_page(
               config.languages.map(l => @template.Value::String(l)),
             ),
           ),
-          (
-            "is_en",
-            @template.Value::Bool(
-              x.location().replace_all(old="\\", new="/").has_prefix("/en/") ||
-              x.location().replace_all(old="\\", new="/").has_prefix("en/"),
-            ),
-          ),
+          ("is_en", @template.Value::Bool(is_en)),
+          ("search_label", @template.Value::String(label)),
           (
             "target_lang_url",
             {

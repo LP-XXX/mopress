@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const version = readFileSync("moon.mod", "utf-8").match(
@@ -7,6 +8,8 @@ const version = readFileSync("moon.mod", "utf-8").match(
 if (!version) throw new Error("Version not found in moon.mod");
 
 const buildTime = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+const searchMo = execFileSync("msgfmt", ["-o", "-", "docs/locales/book-search.zh.po"]);
+const searchBytes = Array.from(searchMo, (byte) => `\\x${byte.toString(16).padStart(2, "0")}`).join("");
 
 writeFileSync(
 	"src/includes.mbt",
@@ -40,7 +43,7 @@ writeFileSync(
 		)
 		.join(
 			"\n",
-		)}\n///|\npub let version : String = "${version}"\n\n///|\nlet build_time : String = "${buildTime}"\n`,
+		)}\n///|\nlet search_mo : Bytes = b"${searchBytes}"\n\n///|\npub let version : String = "${version}"\n\n///|\nlet build_time : String = "${buildTime}"\n`,
 );
 
 const indexHtmlPath = "docs/index.html";
